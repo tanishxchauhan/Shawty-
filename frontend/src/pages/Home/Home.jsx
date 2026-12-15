@@ -1,22 +1,48 @@
 import React, { useState } from 'react';
-import { Zap, BarChart2, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Zap, BarChart2, ShieldCheck, AlertTriangle, RefreshCw } from 'lucide-react';
 import PageContainer from '../../components/layout/PageContainer';
 import URLInput from '../../components/url/URLInput';
 import ShortUrlCard from '../../components/url/ShortUrlCard';
 import ErrorMessage from '../../components/common/ErrorMessage';
+import Button from '../../components/common/Button';
 import { shortenUrl } from '../../services/api';
 
 const Home = () => {
   const [loading, setLoading] = useState(false);
   const [shortResult, setShortResult] = useState(null);
   const [apiError, setApiError] = useState('');
+  const [isDuplicate, setIsDuplicate] = useState(false);
+  const [lastShortenParams, setLastShortenParams] = useState(null);
 
-  const handleShorten = async (longUrl) => {
+  const handleShorten = async (longUrl, customCode = null, options = {}) => {
     setLoading(true);
     setApiError('');
     setShortResult(null);
+    setIsDuplicate(false);
+    setLastShortenParams({ longUrl, customCode, options });
 
-    const res = await shortenUrl(longUrl);
+    const res = await shortenUrl(longUrl, customCode, options);
+    setLoading(false);
+
+    if (res.success) {
+      setShortResult(res.data);
+    } else if (res.duplicate) {
+      setIsDuplicate(true);
+      setShortResult(res.existing);
+    } else {
+      setApiError(res.error || 'Failed to shorten URL. Please try again.');
+    }
+  };
+
+  const handleForceCreate = async () => {
+    if (!lastShortenParams) return;
+    const { longUrl, customCode, options } = lastShortenParams;
+    setLoading(true);
+    setIsDuplicate(false);
+    setShortResult(null);
+    setApiError('');
+
+    const res = await shortenUrl(longUrl, customCode, { ...options, forceCreate: true });
     setLoading(false);
 
     if (res.success) {
@@ -105,6 +131,47 @@ const Home = () => {
           <URLInput onShorten={handleShorten} loading={loading} />
 
           {apiError && <ErrorMessage message={apiError} />}
+
+          {/* Duplicate URL Warning Banner */}
+          {isDuplicate && shortResult && (
+            <div
+              style={{
+                marginTop: '1rem',
+                padding: '0.85rem 1.25rem',
+                backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                border: '1px solid rgba(245, 158, 11, 0.5)',
+                borderRadius: 'var(--radius-sm)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '0.75rem',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <AlertTriangle size={16} color="#F59E0B" />
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.8rem',
+                    fontWeight: '700',
+                    color: '#F59E0B',
+                  }}
+                >
+                  ALREADY SHORTENED — showing your existing link
+                </span>
+              </div>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={handleForceCreate}
+                loading={loading}
+                icon={RefreshCw}
+              >
+                CREATE NEW ANYWAY
+              </Button>
+            </div>
+          )}
 
           {/* Short URL Result Presentation Card */}
           {shortResult && <ShortUrlCard shortUrlData={shortResult} />}

@@ -18,7 +18,7 @@ const Navbar = () => {
   const navItems = [
     { label: 'Home', path: '/' },
     { label: 'My URLs', path: '/my-urls' },
-    { label: 'Analytics', path: '/analytics/c8X2p' }, // Default analytics target ID
+    { label: 'Analytics', path: '/analytics' },
   ];
 
   return (

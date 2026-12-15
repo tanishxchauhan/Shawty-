@@ -1,7 +1,7 @@
 import React from 'react';
 import { Globe, Mail, Share2, Compass } from 'lucide-react';
 
-const SourceList = ({ sources = [] }) => {
+const SourceList = ({ sources = [], title = 'TOP TRAFFIC SOURCES' }) => {
   const getSourceIcon = (name) => {
     const lower = name.toLowerCase();
     if (lower.includes('twitter') || lower.includes('x') || lower.includes('share')) return Share2;
@@ -23,7 +23,7 @@ const SourceList = ({ sources = [] }) => {
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h3 className="mono-label" style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>
-          TOP TRAFFIC SOURCES
+          {title}
         </h3>
         <span className="mono-label" style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
           DISTRIBUTION

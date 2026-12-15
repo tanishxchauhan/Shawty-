@@ -39,6 +39,14 @@ function App() {
               }
             />
             <Route
+              path="/analytics"
+              element={
+                <ProtectedRoute>
+                  <Analytics />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/analytics/:id"
               element={
                 <ProtectedRoute>

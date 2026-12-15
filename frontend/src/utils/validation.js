@@ -8,7 +8,7 @@ export const isValidUrl = (url) => {
     const formatted = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
     const parsed = new URL(formatted);
     return Boolean(parsed.hostname && parsed.hostname.includes('.'));
-  } catch (err) {
+  } catch {
     return false;
   }
 };

@@ -11,11 +11,11 @@ export const AuthProvider = ({ children }) => {
     if (saved) {
       try {
         return JSON.parse(saved);
-      } catch (e) {
-        return MOCK_USER;
+      } catch {
+        return null;
       }
     }
-    return MOCK_USER; // Default logged in state as requested for interactive dashboard
+    return null;
   });
 
   const [loading, setLoading] = useState(false);
@@ -75,6 +75,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {

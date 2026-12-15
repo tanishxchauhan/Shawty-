@@ -10,7 +10,7 @@ export const formatDate = (dateString) => {
       day: 'numeric',
       year: 'numeric'
     }).format(date);
-  } catch (e) {
+  } catch {
     return dateString;
   }
 };

@@ -7,8 +7,9 @@ const EmptyState = ({
   description = "Create your first short URL to get started.",
   actionText = "CREATE URL",
   onAction,
-  icon: Icon = Inbox,
+  icon,
 }) => {
+  const IconComponent = icon || Inbox;
   return (
     <div
       className="precision-card"
@@ -35,7 +36,7 @@ const EmptyState = ({
           color: 'var(--text-muted)',
         }}
       >
-        <Icon size={26} />
+        <IconComponent size={26} />
       </div>
 
       <div>

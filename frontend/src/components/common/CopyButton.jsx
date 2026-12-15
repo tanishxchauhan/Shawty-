@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { copyToClipboard } from '../../utils/clipboard';
 
-const CopyButton = ({ text, size = 'md', className = '', variant = 'secondary' }) => {
+const CopyButton = ({ text, size = 'md', className = '' }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async (e) => {
