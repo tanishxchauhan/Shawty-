@@ -6,9 +6,13 @@ A full-stack URL shortening platform built with the MERN stack. Shorten links, t
 
 ## Live Demo
 
-> Clone and run locally (see [Getting Started](#getting-started))
->
+**Frontend:** https://shawty-frontend.vercel.app
+
+**Backend API:** https://shawty-backend.onrender.com/api/health
+
 > Demo credentials: `user@example.com` / `password123`
+>
+> **Note:** Backend is on Render free tier — first request may take ~30 seconds to wake up.
 
 ---
 
